@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=WiFi Audit Lab
+GenericName=Wi-Fi audit
+Comment=Ethical Wi-Fi audit for networks you own
+Comment[es]=Auditoría WiFi ética para tus propias redes
+Exec=wifi-audit-lab gui
+Icon=wifi-audit-lab
+Terminal=false
+Categories=Network;Security;
+Keywords=wifi;wireless;audit;channels;

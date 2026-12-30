@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="Dashboard mockup (illustrative)">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#e5e7eb">
+    <rect width="960" height="560" rx="12" fill="#0b1020"/>
+    <rect width="960" height="48" rx="12" fill="#121933"/>
+    <text x="24" y="30" font-size="18" font-weight="700" fill="#22d3ee">WiFi Audit Lab</text>
+    <text x="700" y="30" fill="#9ca3af">127.0.0.1 · ES / EN</text>
+
+    <rect x="24" y="72" width="280" height="150" rx="10" fill="#121933" stroke="#2a3358"/>
+    <text x="42" y="98" fill="#9ca3af">Score / Puntuación</text>
+    <text x="42" y="170" font-size="64" font-weight="700" fill="url(#g)">82</text>
+    <text x="140" y="170" fill="#9ca3af">/ 100</text>
+    <rect x="42" y="190" width="244" height="8" rx="4" fill="#232c52"/>
+    <rect x="42" y="190" width="200" height="8" rx="4" fill="url(#g)"/>
+
+    <rect x="320" y="72" width="616" height="150" rx="10" fill="#121933" stroke="#2a3358"/>
+    <text x="338" y="98" fill="#9ca3af">Findings / Hallazgos</text>
+    <circle cx="346" cy="128" r="6" fill="#f59e0b"/><text x="362" y="133">WPS advertised in beacon</text>
+    <circle cx="346" cy="158" r="6" fill="#22d3ee"/><text x="362" y="163">WPA2 with PMF available</text>
+    <circle cx="346" cy="188" r="6" fill="#34d399"/><text x="362" y="193">WPA3 transition mode detected</text>
+
+    <rect x="24" y="242" width="912" height="260" rx="10" fill="#121933" stroke="#2a3358"/>
+    <text x="42" y="270" fill="#9ca3af">Networks / Redes</text>
+    <text x="42" y="298" font-size="12" fill="#6b7280">SSID</text>
+    <text x="300" y="298" font-size="12" fill="#6b7280">Band</text>
+    <text x="420" y="298" font-size="12" fill="#6b7280">Channel</text>
+    <text x="540" y="298" font-size="12" fill="#6b7280">Security</text>
+    <text x="700" y="298" font-size="12" fill="#6b7280">Signal</text>
+    <line x1="42" y1="306" x2="918" y2="306" stroke="#2a3358"/>
+    <text x="42" y="334">ExampleNet (in scope)</text><text x="300" y="334">5 GHz</text><text x="420" y="334">36</text><text x="540" y="334">WPA2/WPA3</text>
+    <rect x="700" y="324" width="150" height="10" rx="5" fill="url(#g)"/>
+    <text x="42" y="368" fill="#9ca3af">Neighbor #1</text><text x="300" y="368">2.4 GHz</text><text x="420" y="368">6</text><text x="540" y="368">WPA2</text>
+    <rect x="700" y="358" width="90" height="10" rx="5" fill="#475569"/>
+    <text x="42" y="402" fill="#9ca3af">Neighbor #2</text><text x="300" y="402">2.4 GHz</text><text x="420" y="402">11</text><text x="540" y="402">Open</text>
+    <rect x="700" y="392" width="60" height="10" rx="5" fill="#475569"/>
+    <text x="42" y="436" fill="#9ca3af">Neighbor #3</text><text x="300" y="436">5 GHz</text><text x="420" y="436">44</text><text x="540" y="436">WPA3</text>
+    <rect x="700" y="426" width="110" height="10" rx="5" fill="#475569"/>
+    <text x="42" y="488" font-size="13" font-style="italic" fill="#f59e0b">Illustrative mockup – not a real screenshot</text>
+  </g>
+</svg>
