@@ -1,0 +1,7 @@
+*:HomeNet-Demo:AA\:BB\:CC\:00\:00\:01:Infra:6:2437 MHz:130 Mbit/s:92:WPA2
+ :HomeNet-Demo:AA\:BB\:CC\:00\:00\:02:Infra:36:5180 MHz:540 Mbit/s:80:WPA2 WPA3
+ :Cafe-Guest-Demo:AA\:BB\:CC\:00\:00\:03:Infra:1:2412 MHz:54 Mbit/s:60:--
+ :Lab\:Net-Demo:AA\:BB\:CC\:00\:00\:04:Infra:11:2462 MHz:54 Mbit/s:45:WPA1 WPA2
+ :--:AA\:BB\:CC\:00\:00\:05:Infra:8:2447 MHz:54 Mbit/s:30:WEP
+ :Back\\slash-Demo:AA\:BB\:CC\:00\:00\:06:Infra:149:5745 MHz:270 Mbit/s:55:WPA3
+ :Ent-Demo:AA\:BB\:CC\:00\:00\:07:Infra:44:5220 MHz:270 Mbit/s:50:WPA2 802.1X
