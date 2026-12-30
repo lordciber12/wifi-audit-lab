@@ -30,4 +30,4 @@ version = { attr = "wifi_audit_lab.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-wifi_audit_lab = ["data/*.txt"]
+wifi_audit_lab = ["data/*.txt", "data/*.html"]

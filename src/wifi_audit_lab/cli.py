@@ -66,6 +66,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--lab", action="store_true", help="use bundled sample data")
     p.add_argument("--iface")
     p.add_argument("--show-bssid", action="store_true", help="do not redact BSSIDs")
+    p = add("gui", "start the local dashboard (127.0.0.1 only)")
+    p.add_argument("--port", type=int, default=8765, help="port on 127.0.0.1 (default 8765; 0 picks a free one)")
+    p.add_argument("--no-browser", action="store_true", help="do not open a browser window")
+    p.add_argument("--lab", action="store_true", help="start in lab mode (bundled sample data)")
     add("version", "print the version")
     return ap
 
@@ -245,6 +249,31 @@ def cmd_report(args, lang, color):
     return EXIT_OK
 
 
+def cmd_gui(args, lang, color):
+    from . import webui  # imported lazily: only this command needs the HTTP server
+    if not 0 <= args.port <= 65535:
+        _err(t("gui.bind_failed", lang, port=args.port, error="port"))
+        return EXIT_USAGE
+    try:
+        server = webui.make_server(args.port, args.lab)
+    except OSError as exc:
+        _err(t("gui.bind_failed", lang, port=args.port, error=exc.strerror or exc))
+        return EXIT_ERROR
+    url = webui.url_of(server)
+    print(t("gui.listening", lang, url=url))
+    if not args.no_browser:
+        import webbrowser
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    print(t("gui.stopped", lang))
+    return EXIT_OK
+
+
 def cmd_version(args, lang, color):
     print("wifi-audit-lab " + __version__)
     return EXIT_OK
@@ -252,7 +281,7 @@ def cmd_version(args, lang, color):
 
 COMMANDS = {"scan": cmd_scan, "audit": cmd_audit, "channels": cmd_channels, "link": cmd_link,
             "scope": cmd_scope, "checklist": cmd_checklist, "lab": cmd_lab, "report": cmd_report,
-            "version": cmd_version}
+            "gui": cmd_gui, "version": cmd_version}
 
 
 def main(argv: Optional[List[str]] = None) -> int:

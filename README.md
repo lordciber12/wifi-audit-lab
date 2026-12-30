@@ -50,6 +50,7 @@ wifi-audit-lab channels                 # occupancy and advice
 wifi-audit-lab link [--ping-gateway]    # own connection
 wifi-audit-lab checklist                # router checklist, saved locally
 wifi-audit-lab report --format md --output report.md
+wifi-audit-lab gui [--port N] [--no-browser] [--lab]   # local dashboard on 127.0.0.1
 wifi-audit-lab scope list | remove --ssid NAME
 wifi-audit-lab version
 ```
@@ -121,6 +122,7 @@ wifi-audit-lab channels                 # ocupación y consejo
 wifi-audit-lab link [--ping-gateway]    # conexión propia
 wifi-audit-lab checklist                # lista del router, guardada en local
 wifi-audit-lab report --format md --output informe.md
+wifi-audit-lab gui [--port N] [--no-browser] [--lab]   # panel local en 127.0.0.1
 wifi-audit-lab scope list | remove --ssid NOMBRE
 wifi-audit-lab version
 ```
