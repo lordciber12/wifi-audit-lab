@@ -1,0 +1,12 @@
+Connected to aa:00:00:00:00:01 (on wlan0)
+	SSID: HomeNet-Demo
+	freq: 2437
+	RX: 123456 bytes (1234 packets)
+	TX: 23456 bytes (234 packets)
+	signal: -48 dBm
+	rx bitrate: 144.4 MBit/s MCS 15 short GI
+	tx bitrate: 130.0 MBit/s MCS 14
+
+	bss flags:	short-slot-time
+	dtim period:	2
+	beacon int:	100

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="WiFi Audit Lab logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0b1020"/>
+  <g fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round">
+    <path d="M52 100 A108 108 0 0 1 204 100"/>
+    <path d="M76 124 A74 74 0 0 1 180 124"/>
+    <path d="M100 148 A40 40 0 0 1 156 148"/>
+  </g>
+  <circle cx="128" cy="166" r="9" fill="url(#g)"/>
+  <g fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round">
+    <circle cx="150" cy="158" r="40" fill="#0b1020" fill-opacity="0.55"/>
+    <path d="M180 188 L216 224"/>
+  </g>
+</svg>

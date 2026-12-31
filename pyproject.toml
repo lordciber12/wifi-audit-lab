@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wifi-audit-lab"
+dynamic = ["version"]
+description = "Defensive, authorization-gated Wi-Fi configuration audit for Linux (ES/EN, standard library only)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+keywords = ["wifi", "audit", "defensive", "nmcli", "iw"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: Console",
+    "Topic :: System :: Networking",
+]
+
+[project.scripts]
+wifi-audit-lab = "wifi_audit_lab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/lordciber12/wifi-audit-lab"
+
+[tool.setuptools.dynamic]
+version = { attr = "wifi_audit_lab.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wifi_audit_lab = ["data/*.txt", "data/*.html"]
