@@ -20,8 +20,9 @@ class CliTests(BaseCase):
         self.assertEqual(run_cli(["--lang", "xx", "lab"])[0], 2)
         self.assertEqual(run_cli(["scope", "add"])[0], 2)
 
-    def test_no_gui_command(self):
-        self.assertEqual(run_cli(["gui"])[0], 2)
+    def test_gui_rejects_bad_port(self):
+        self.assertEqual(run_cli(["gui", "--port", "99999", "--no-browser"])[0], 2)
+        self.assertEqual(run_cli(["gui", "--port", "x"])[0], 2)
 
     def test_audit_without_scope_refused(self):
         fake = FakeSystem()
