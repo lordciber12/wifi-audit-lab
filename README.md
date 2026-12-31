@@ -1,8 +1,51 @@
-# wifi-audit-lab
+<p align="center">
+  <img src="assets/banner.svg" alt="WiFi Audit Lab" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license">
+  <img src="https://img.shields.io/badge/python-3.9%2B-blue" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/platform-Linux-lightgrey" alt="Linux">
+  <img src="https://img.shields.io/badge/telemetry-none-brightgreen" alt="No telemetry">
+  <img src="https://img.shields.io/badge/tests-unittest-informational" alt="Tests: unittest">
+</p>
+
+**EN:** WiFi Audit Lab is a defensive, non-disruptive Wi-Fi audit tool for Linux. It explains how secure and how congested *your own* Wi-Fi is, in plain language, without attacking anything.
+
+**ES:** WiFi Audit Lab es una herramienta defensiva y no disruptiva de auditoría Wi-Fi para Linux. Explica, en lenguaje claro, qué tan segura y qué tan congestionada está *tu propia* red Wi-Fi, sin atacar nada.
+
+## Download / Descargar
+
+- **ZIP:** https://github.com/lordciber12/wifi-audit-lab/archive/refs/heads/main.zip
+- **git clone + installer / clonar e instalar** (user level, no sudo / a nivel de usuario, sin sudo):
+  ```
+  git clone https://github.com/lordciber12/wifi-audit-lab.git
+  cd wifi-audit-lab && ./install.sh
+  ```
+- **pipx:** `pipx install git+https://github.com/lordciber12/wifi-audit-lab`
+
+EN: no packaged releases, AppImage or .deb exist yet. Requires Python 3.9+ and, for live data, `nmcli` and/or `iw`. `install.sh` also adds a desktop entry and icon under `~/.local/share` (no sudo).
+ES: todavía no existen versiones empaquetadas, AppImage ni .deb. Requiere Python 3.9+ y, para datos reales, `nmcli` y/o `iw`. `install.sh` también añade una entrada de escritorio y un icono en `~/.local/share` (sin sudo).
+
+Quick start / Inicio rápido: `wifi-audit-lab lab` (sample data, no hardware / datos de ejemplo, sin hardware) and `wifi-audit-lab gui` (local dashboard / panel local).
+
+## Screenshots / Capturas
+
+These are **illustrative mockups, not real screenshots**. / Son **maquetas ilustrativas, no capturas reales**.
+
+<p align="center">
+  <img src="docs/img/dashboard-mockup.svg" alt="Illustrative mockup of the dashboard" width="48%">
+  <img src="docs/img/channels-mockup.svg" alt="Illustrative mockup of the channels view" width="48%">
+</p>
+
+## Hardware and real-network limits / Límites de hardware y redes reales
+
+- EN: tests run only in a sandbox with mocked command output. The tool is **not verified** on real adapters, drivers or distributions, and the dashboard was **not rendered in a real browser** by the author. Details: [docs/LIMITS.md](docs/LIMITS.md).
+- ES: las pruebas solo se ejecutan en un sandbox con salidas de comandos simuladas. La herramienta **no está verificada** en adaptadores, controladores ni distribuciones reales, y el autor **no ha visto el panel en un navegador real**. Detalles: [docs/LIMITS.md](docs/LIMITS.md).
+
+Prior art / Estado del arte: [docs/PRIOR_ART.md](docs/PRIOR_ART.md)
 
 Defensive, non-disruptive Wi-Fi audit tool for Linux, for **your own networks or networks you have explicit permission to assess**. Spanish / English, Python standard library only, no telemetry.
-
-> Status: Part A (core command line tool). The dashboard UI and logo arrive in the next part. Tests so far are sandbox tests with mocked system output; see [docs/LIMITS.md](docs/LIMITS.md).
 
 ## English
 
@@ -26,18 +69,6 @@ wifi-audit-lab scope add --ssid "MyNetwork" --attest
 ```
 
 `--attest` records "I own this network or have explicit permission" with a timestamp in `~/.config/wifi-audit-lab/scope.json` (override the directory with `WIFI_AUDIT_LAB_HOME`). Other visible networks are *neighbors*: used only in aggregate for channel congestion, with names masked (`Neighbor #3`) and no per-network verdicts. Without scope, `audit` explains how to add one and exits with code 3; `scan` still lists what the OS shows, with masked neighbor names. Details: [docs/SCOPE_AND_ETHICS.md](docs/SCOPE_AND_ETHICS.md).
-
-### Download
-
-- ZIP: https://github.com/lordciber12/wifi-audit-lab/archive/refs/heads/main.zip
-- Clone and install (user level, no sudo):
-  ```
-  git clone https://github.com/lordciber12/wifi-audit-lab.git
-  cd wifi-audit-lab && ./install.sh
-  ```
-- pipx: `pipx install git+https://github.com/lordciber12/wifi-audit-lab`
-
-No packaged releases, AppImage or .deb exist yet. Requires Python 3.9+ and, for live data, `nmcli` and/or `iw`.
 
 ### Usage
 
@@ -76,8 +107,6 @@ Results are advisory, not a pentest. Real adapters, drivers and distributions ar
 
 Herramienta defensiva y no disruptiva de auditoría Wi-Fi para Linux, para **tus propias redes o redes con permiso explícito**. Español / inglés, solo biblioteca estándar de Python, sin telemetría.
 
-> Estado: Parte A (núcleo en línea de comandos). El panel de control y el logo llegan en la siguiente parte. Las pruebas actuales son de sandbox con salidas simuladas; ver [docs/LIMITS.md](docs/LIMITS.md).
-
 ### Qué hace
 
 - Lee lo que el sistema ya conoce mediante interfaces pasivas de solo lectura: `nmcli`, `iw dev <if> scan` / `link`, `iwlist` (alternativa), `/proc/net/wireless`, `ip route`, `resolv.conf`.
@@ -98,18 +127,6 @@ wifi-audit-lab scope add --ssid "MiRed" --attest
 ```
 
 `--attest` registra "I own this network or have explicit permission" con fecha y hora en `~/.config/wifi-audit-lab/scope.json` (cambia el directorio con `WIFI_AUDIT_LAB_HOME`). Las demás redes visibles son *vecinos*: solo se usan de forma agregada para la congestión de canales, con nombres ocultos (`Vecino #3`) y sin veredictos por red. Sin ámbito, `audit` explica cómo añadirlo y sale con código 3; `scan` sigue listando lo que muestra el sistema con los vecinos enmascarados. Detalles: [docs/SCOPE_AND_ETHICS.md](docs/SCOPE_AND_ETHICS.md).
-
-### Descargar
-
-- ZIP: https://github.com/lordciber12/wifi-audit-lab/archive/refs/heads/main.zip
-- Clonar e instalar (a nivel de usuario, sin sudo):
-  ```
-  git clone https://github.com/lordciber12/wifi-audit-lab.git
-  cd wifi-audit-lab && ./install.sh
-  ```
-- pipx: `pipx install git+https://github.com/lordciber12/wifi-audit-lab`
-
-Todavía no existen versiones empaquetadas, AppImage ni .deb. Requiere Python 3.9+ y, para datos reales, `nmcli` y/o `iw`.
 
 ### Uso
 
